@@ -1,0 +1,20 @@
+from flask import Flask, jsonify
+import subprocess
+
+app = Flask(__name__)
+
+@app.route("/api/start_game")
+def start_game():
+    # Optionally call C++ compiled executable
+    subprocess.run(["./game_engine"])
+    return jsonify({"message":"Python game engine started successfully!"})
+
+@app.route("/api/leaderboard")
+def leaderboard():
+    # Call Java module to get JSON output
+    output = subprocess.check_output(["java","-cp","./Leaderboard","Leaderboard"])
+    import json
+    return jsonify(json.loads(output))
+
+if __name__ == "__main__":
+    app.run(debug=True)

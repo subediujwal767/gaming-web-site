@@ -1,0 +1,15 @@
+import org.json.JSONObject;
+import org.json.JSONArray;
+
+public class Leaderboard {
+    public static void main(String[] args) {
+        JSONArray scores = new JSONArray();
+        scores.put(new JSONObject().put("name","Player1").put("score",2000));
+        scores.put(new JSONObject().put("name","Player2").put("score",1800));
+        scores.put(new JSONObject().put("name","Player3").put("score",1500));
+
+        JSONObject out = new JSONObject();
+        out.put("scores", scores);
+        System.out.println(out.toString());
+    }
+}

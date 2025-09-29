@@ -1,0 +1,18 @@
+async function startGame(){
+    alert("Initializing multi-language game engine...");
+    // Python API
+    const pyRes = await fetch('/api/start_game');
+    const pyData = await pyRes.json();
+    console.log("Python:", pyData.message);
+
+    // Fetch Java leaderboard
+    const javaRes = await fetch('/api/leaderboard');
+    const javaData = await javaRes.json();
+    const scoresEl = document.getElementById('scores');
+    scoresEl.innerHTML = '';
+    javaData.scores.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `${s.name}: ${s.score}`;
+        scoresEl.appendChild(li);
+    });
+}
